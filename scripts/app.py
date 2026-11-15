@@ -317,67 +317,150 @@ if selected_page == "00 Executive Governance & Status":
     st.markdown('<div class="main-title">ELKEM GREENPILOT 2026 — STYRETS BESLUTNINGSNOTAT</div>', unsafe_allow_html=True)
     st.markdown('<div class="sub-title">Single Source of Truth (SSOT) Modell | Enova Pilotprosjekt | Cut-off: 31.10.2026</div>', unsafe_allow_html=True)
     
-    cpi = EV_NOK / AC_NOK
-    spi = EV_NOK / PV_YTD_NOK
-    cv_m = (EV_NOK - AC_NOK) / 1e6
-    exp_pct = (TOTAL_EXPOSURE_NOK / BAC_NOK) * 100
+    tab_gov, tab_brief = st.tabs(["🏛️ Styrets Beslutningsnotat & Rød Alarm", "📋 Prosjektbrief, Mål & Stage-Gate Milepæler"])
     
-    st.markdown(f"""
-    <div class="alert-card-red">
-        <h4>🔴 RØD ALARM: KRITISK KOSTNADSSPREKK & LIKVIDITETSEKSPONERING (Per 31.10.2026)</h4>
-        <p><strong>1. DIAGNOSE (EVM):</strong> Prosjektet opererer med en kostnadseffektivitet på <strong>CPI {cpi:.2f}</strong> og et akkumulert kostnadsavvik på <strong>NOK {cv_m:.1f}M</strong>. Fysisk fremdrift meldes til <strong>SPI {spi:.2f}</strong> som følge av forsert reaktormontasje.</p>
-        <p><strong>2. DRIVER & LIKVIDITET:</strong> Bokførte kostnader (NOK {AC_NOK/1e6:.1f}M) og åpne leverandørforpliktelser (NOK {OPEN_PO_NOK/1e6:.1f}M) gir en samlet finansiell eksponering på <strong>NOK {TOTAL_EXPOSURE_NOK/1e6:.1f}M ({exp_pct:.0f}% av BAC)</strong>.</p>
-        <p><strong>3. REGNSKAPSMESSIG KONSEKVENS:</strong> Av dette er <strong>NOK {AUC_CAPITALIZED_NOK/1e6:.1f}M</strong> balanseført som anlegg under utførelse (AuC) under IAS 38. Dette utløser obligatorisk krav om nedskrivningstest etter IAS 36 før årsoppgjøret grunnet eksploderende EAC.</p>
-        <p><strong>4. PÅBUD TIL STYRET:</strong> 1) Umiddelbar innkjøpsfrys på alle nye rekvisisjoner. 2) Kanselleringsaudit av uleverte PO-er (NOK 49,2M). 3) Innkall styret til ekstraordinært Stage-Gate møte for 30 dagers Technical Hold / Off-Ramp vurdering.</p>
-    </div>
-    """, unsafe_allow_html=True)
-    
-    col1, col2, col3, col4, col5 = st.columns(5)
-    with col1:
-        st.metric("Budget at Completion (BAC)", f"{BAC_NOK/1e6:.1f} MNOK", "Vedtatt ramme", delta_color="off")
-    with col2:
-        st.metric("Actual Cost (AC)", f"{AC_NOK/1e6:.1f} MNOK", f"+{(AC_NOK/BAC_NOK-1)*100:.0f}% over BAC", delta_color="inverse")
-    with col3:
-        st.metric("Earned Value (EV)", f"{EV_NOK/1e6:.1f} MNOK", f"SPI {spi:.2f} (Forsert)")
-    with col4:
-        st.metric("Åpne Forpliktelser (PO)", f"{OPEN_PO_NOK/1e6:.1f} MNOK", "Ufakturert")
-    with col5:
-        st.metric("Total Eksponering", f"{TOTAL_EXPOSURE_NOK/1e6:.1f} MNOK", f"{exp_pct:.0f}% av budsjett", delta_color="inverse")
-
-    st.markdown("---")
-    
-    c_left, c_right = st.columns([1.2, 1])
-    with c_left:
-        st.subheader("Styringsgap: Eksponering vs. Budsjett")
-        fig_bar = go.Figure(data=[
-            go.Bar(
-                x=["Budsjett (BAC)", "Opptjent (EV)", "Påløpt (AC)", "Total Eksponering"],
-                y=[BAC_NOK/1e6, EV_NOK/1e6, AC_NOK/1e6, TOTAL_EXPOSURE_NOK/1e6],
-                text=[f"{BAC_NOK/1e6:.1f}M", f"{EV_NOK/1e6:.1f}M", f"{AC_NOK/1e6:.1f}M", f"{TOTAL_EXPOSURE_NOK/1e6:.1f}M"],
-                textposition="outside",
-                marker_color=["#595959", "#2F5496", "#C00000", "#800000"]
-            )
-        ])
-        fig_bar.update_layout(
-            yaxis_title="Beløp i MNOK",
-            plot_bgcolor="white",
-            height=340,
-            margin=dict(l=20, r=20, t=30, b=20)
-        )
-        st.plotly_chart(fig_bar, use_container_width=True)
+    with tab_gov:
+        cpi = EV_NOK / AC_NOK
+        spi = EV_NOK / PV_YTD_NOK
+        cv_m = (EV_NOK - AC_NOK) / 1e6
+        exp_pct = (TOTAL_EXPOSURE_NOK / BAC_NOK) * 100
         
-    with c_right:
-        st.subheader("Styrets Beslutningsalternativer")
+        st.markdown(f"""
+        <div class="alert-card-red">
+            <h4>🔴 RØD ALARM: KRITISK KOSTNADSSPREKK & LIKVIDITETSEKSPONERING (Per 31.10.2026)</h4>
+            <p><strong>1. DIAGNOSE (EVM):</strong> Prosjektet opererer med en kostnadseffektivitet på <strong>CPI {cpi:.2f}</strong> og et akkumulert kostnadsavvik på <strong>NOK {cv_m:.1f}M</strong>. Fysisk fremdrift meldes til <strong>SPI {spi:.2f}</strong> som følge av forsert reaktormontasje.</p>
+            <p><strong>2. DRIVER & LIKVIDITET:</strong> Bokførte kostnader (NOK {AC_NOK/1e6:.1f}M) og åpne leverandørforpliktelser (NOK {OPEN_PO_NOK/1e6:.1f}M) gir en samlet finansiell eksponering på <strong>NOK {TOTAL_EXPOSURE_NOK/1e6:.1f}M ({exp_pct:.0f}% av BAC)</strong>.</p>
+            <p><strong>3. REGNSKAPSMESSIG KONSEKVENS:</strong> Av dette er <strong>NOK {AUC_CAPITALIZED_NOK/1e6:.1f}M</strong> balanseført som anlegg under utførelse (AuC) under IAS 38. Dette utløser obligatorisk krav om nedskrivningstest etter IAS 36 før årsoppgjøret grunnet eksploderende EAC.</p>
+            <p><strong>4. PÅBUD TIL STYRET:</strong> 1) Umiddelbar innkjøpsfrys på alle nye rekvisisjoner. 2) Kanselleringsaudit av uleverte PO-er (NOK 49,2M). 3) Innkall styret til ekstraordinært Stage-Gate møte for 30 dagers Technical Hold / Off-Ramp vurdering.</p>
+        </div>
+        """, unsafe_allow_html=True)
+        
+        col1, col2, col3, col4, col5 = st.columns(5)
+        with col1:
+            st.metric("Budget at Completion (BAC)", f"{BAC_NOK/1e6:.1f} MNOK", "Vedtatt ramme", delta_color="off")
+        with col2:
+            st.metric("Actual Cost (AC)", f"{AC_NOK/1e6:.1f} MNOK", f"+{(AC_NOK/BAC_NOK-1)*100:.0f}% over BAC", delta_color="inverse")
+        with col3:
+            st.metric("Earned Value (EV)", f"{EV_NOK/1e6:.1f} MNOK", f"SPI {spi:.2f} (Forsert)")
+        with col4:
+            st.metric("Åpne Forpliktelser (PO)", f"{OPEN_PO_NOK/1e6:.1f} MNOK", "Ufakturert")
+        with col5:
+            st.metric("Total Eksponering", f"{TOTAL_EXPOSURE_NOK/1e6:.1f} MNOK", f"{exp_pct:.0f}% av budsjett", delta_color="inverse")
+
+        st.markdown("---")
+        
+        c_left, c_right = st.columns([1.2, 1])
+        with c_left:
+            st.subheader("Styringsgap: Eksponering vs. Budsjett")
+            fig_bar = go.Figure(data=[
+                go.Bar(
+                    x=["Budsjett (BAC)", "Opptjent (EV)", "Påløpt (AC)", "Total Eksponering"],
+                    y=[BAC_NOK/1e6, EV_NOK/1e6, AC_NOK/1e6, TOTAL_EXPOSURE_NOK/1e6],
+                    text=[f"{BAC_NOK/1e6:.1f}M", f"{EV_NOK/1e6:.1f}M", f"{AC_NOK/1e6:.1f}M", f"{TOTAL_EXPOSURE_NOK/1e6:.1f}M"],
+                    textposition="outside",
+                    marker_color=["#595959", "#2F5496", "#C00000", "#800000"]
+                )
+            ])
+            fig_bar.update_layout(
+                yaxis_title="Beløp i MNOK",
+                plot_bgcolor="white",
+                height=340,
+                margin=dict(l=20, r=20, t=30, b=20)
+            )
+            st.plotly_chart(fig_bar, use_container_width=True)
+            
+        with c_right:
+            st.subheader("Styrets Beslutningsalternativer")
+            st.markdown("""
+            * **Alternativ A: 30 Dagers Technical Hold (Anbefalt)**
+              * Full innkjøps- og ansettelsesfrys.
+              * Kanselleringsaudit av 49,2 MNOK uleverte innkjøpsordrer (estimert besparelse: 15–25 MNOK).
+              * Notifikasjon og dialog med Enova om forsinkelse og revidert milepælsplan.
+            * **Alternativ B: Formell Prosjektstans (Off-Ramp)**
+              * Terminere prosjektet ved Stage-Gate 3.
+              * Umiddelbar tapsføring av balanseført AuC på **43,4 MNOK** over konsernresultatet etter IAS 36.
+              * Tilbakebetalingsrisiko for utbetalt Enova-tilskudd (3,0 MNOK).
+            """)
+
+    with tab_brief:
+        st.markdown("### 📋 Prosjektbrief: Elkem GreenPilot 2026")
         st.markdown("""
-        * **Alternativ A: 30 Dagers Technical Hold (Anbefalt)**
-          * Full innkjøps- og ansettelsesfrys.
-          * Kanselleringsaudit av 49,2 MNOK uleverte innkjøpsordrer (estimert besparelse: 15–25 MNOK).
-          * Notifikasjon og dialog med Enova om forsinkelse og revidert milepælsplan.
-        * **Alternativ B: Formell Prosjektstans (Off-Ramp)**
-          * Terminere prosjektet ved Stage-Gate 3.
-          * Umiddelbar tapsføring av balanseført AuC på **43,4 MNOK** over konsernresultatet etter IAS 36.
-          * Tilbakebetalingsrisiko for utbetalt Enova-tilskudd (3,0 MNOK).
+        **Elkem GreenPilot 2026 (GP2026)** er et strategisk industrielt pilotprosjekt initiert av **Elkem ASA Technology** 
+        ved **Elkem Fiskå Industripark** i Kristiansand (Fiskåveien 100). Prosjektets formål er å utvikle, montere og validere en 
+        neste generasjons metallurgisk pilotreaktor for silisiumsmelting basert på 100 % fornybart biokarbon, forbedret energieffektivitet 
+        og drastisk reduksjon av direkte klimagassutslipp.
         """)
+
+        c_b1, c_b2, c_b3 = st.columns(3)
+        with c_b1:
+            st.markdown("""
+            <div style="background-color: #f8fafc; border-left: 4px solid #2F5496; padding: 12px; border-radius: 6px;">
+                <h5 style="margin: 0; color: #1e293b;">🏢 Eier, Lokasjon & Enheter</h5>
+                <p style="font-size: 0.85rem; color: #475569; margin-top: 6px;">
+                    <strong>Elkem ASA Technology</strong><br>
+                    Elkem Fiskå Industripark, Kristiansand<br>
+                    Driftsenheter: CC-4100 (Lab/Drift), CC-4200 (Mekanisk Verksted), CC-4300 (PMO).
+                </p>
+            </div>
+            """, unsafe_allow_html=True)
+        with c_b2:
+            st.markdown("""
+            <div style="background-color: #f8fafc; border-left: 4px solid #009E73; padding: 12px; border-radius: 6px;">
+                <h5 style="margin: 0; color: #1e293b;">💰 Finansiering & Tilskuddsramme</h5>
+                <p style="font-size: 0.85rem; color: #475569; margin-top: 6px;">
+                    <strong>Baseline Budsjett (BAC):</strong> 20,00 MNOK<br>
+                    <strong>Enova Tilskudd:</strong> 3,00 MNOK (Pilotordning)<br>
+                    <strong>Timepristak:</strong> Maks 530 kr/t (RF-1053B / ISA 805).
+                </p>
+            </div>
+            """, unsafe_allow_html=True)
+        with c_b3:
+            st.markdown("""
+            <div style="background-color: #f8fafc; border-left: 4px solid #C00000; padding: 12px; border-radius: 6px;">
+                <h5 style="margin: 0; color: #1e293b;">⚠️ Status per 31.10.2026 (Gate 3)</h5>
+                <p style="font-size: 0.85rem; color: #475569; margin-top: 6px;">
+                    <strong>Fysisk Fremdrift:</strong> 96,1% (EV: 19,22M)<br>
+                    <strong>Påløpt (AC):</strong> 57,97M | <strong>Åpen PO:</strong> 49,23M<br>
+                    <strong>Total Eksponering:</strong> 107,20M (536% av BAC).
+                </p>
+            </div>
+            """, unsafe_allow_html=True)
+
+        st.markdown("---")
+        st.markdown("#### 🎯 Strategiske Hovedmålsettinger")
+        col_m1, col_m2, col_m3 = st.columns(3)
+        with col_m1:
+            st.info("""
+            **1. Teknologisk Validering (Pilot Scale)**
+            * Etablere og operere en 1,5 MW termisk pilotreaktor (WBS-300 / WBS-500) ved Fiskå.
+            * Kvalifisere stabil høytemperaturdrift, råmaterialmating og slaggkontroll før oppskalering i Elkems globale smelteverk.
+            """)
+        with col_m2:
+            st.success("""
+            **2. Dekarbonisering & Bærekraft**
+            * Erstatte 100% av fossilt reduksjonskull med bærekraftig pelletert biokarbon i pilotreaktoren.
+            * Påvise en direkte reduksjon i spesifikke CO2-utslipp på minimum 30–50% og maksimere gjenvinning av avgassvarme.
+            """)
+        with col_m3:
+            st.warning("""
+            **3. Kapital- & Revisjonsdisiplin**
+            * Oppfylle IAS 38.57 kriteriene for balanseføring av Anlegg under Utførelse (AuC: 43,4M).
+            * Sikre revisjonssikre timelister etter ISA 805 innenfor Enovas godkjente rammeverk (maks 530 kr/t jf. RF-1053B).
+            """)
+
+        st.markdown("---")
+        st.markdown("#### 🚩 Stage-Gate Styringsmodell & Prosjektmilepæler (2025–2027)")
+        
+        milestones_data = [
+            {"Gate / Milepæl": "Stage-Gate 1", "Tidspunkt": "Q4 2025", "Beskrivelse": "Konseptgodkjenning & Prosjektmandat: Baseline BAC 20,0M vedtatt; Enova-tilskudd 3,0M tildelt.", "WBS": "WBS-100 PMO", "Status": "🟢 Fullført"},
+            {"Gate / Milepæl": "Milepæl M1", "Tidspunkt": "Januar 2026", "Beskrivelse": "Oppstart Basic Engineering, laboratorieanalyser og prosessmodellering ved Fiskå.", "WBS": "WBS-100 / WBS-200", "Status": "🟢 Fullført"},
+            {"Gate / Milepæl": "Stage-Gate 2", "Tidspunkt": "Mars 2026", "Beskrivelse": "Detaljdesign & Hovedanskaffelser: Bestilling av reaktorkjerne og utstyr. KRITISK VENDEPUNKT der PO passerte 149% av BAC.", "WBS": "WBS-300 Reaktor", "Status": "🟡 Fullført / Avvik"},
+            {"Gate / Milepæl": "Milepæl M2", "Tidspunkt": "Juni 2026", "Beskrivelse": "Mekanisk & Elektrisk Installasjon: Forsert montasje og overtid (SPI 1,16) i verkstedene på Fiskå.", "WBS": "WBS-400 Infra", "Status": "🟢 Fullført (Fast-track)"},
+            {"Gate / Milepæl": "Stage-Gate 3", "Tidspunkt": "31.10.2026", "Beskrivelse": "Kritisk Kontrollgate: 96% fysisk fremdrift, men total eksponering på 107,2M (CPI 0,33). Styret vurderer 30 dagers Technical Hold for PO-kutt.", "WBS": "Hele prosjektet", "Status": "🔴 Aktiv (Rød Alarm)"},
+            {"Gate / Milepæl": "Milepæl M3", "Tidspunkt": "Des 2026 / Jan 2027", "Beskrivelse": "Idriftsettelse & Hot Commissioning: Oppstart av pilotovn med biokarbon og full råmaterialmating.", "WBS": "WBS-500 Elektro/Test", "Status": "⏳ Planlagt (Betinget)"},
+            {"Gate / Milepæl": "Stage-Gate 4 / M4", "Tidspunkt": "Q1 2027", "Beskrivelse": "Sluttrapport, Teknisk Overlevering & Enova Sluttoppgjør: ISA 805 revisorattestasjon og teknologioverføring til linjen.", "WBS": "WBS-600 Sluttrapport", "Status": "⏳ Planlagt"}
+        ]
+        st.dataframe(pd.DataFrame(milestones_data), use_container_width=True, hide_index=True)
 
 # ------------------------------------------------------------------------------
 # PAGE 01: EVM S-CURVE & PRIMAVERA P6 BANANA CHART
