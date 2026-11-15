@@ -4,7 +4,8 @@ import re
 print("--- Bygger komplett Elkem GreenPilot Web Portal ---")
 
 # Les original index.html
-with open("index.html", "r", encoding="utf-8") as f:
+archive_src = "docs/original_index.html" if os.path.exists("docs/original_index.html") else "index.html"
+with open(archive_src, "r", encoding="utf-8") as f:
     orig_html = f.read()
 
 # Ekstraher body-innholdet fra original index.html slik at det kan plasseres på bunnen uten duplikate <html>/<body> tags
@@ -20,6 +21,7 @@ orig_script_code = script_match.group(1).strip() if script_match else ""
 
 # Fjern den originale <script> taggen fra orig_body_content så vi ikke har doble kjøringer som overskriver
 orig_body_content_clean = re.sub(r'<script>.*?</script>', '', orig_body_content, flags=re.DOTALL | re.IGNORECASE)
+orig_body_content_clean = orig_body_content_clean.replace("http://localhost:8501", "https://elkem-greenpilot.streamlit.app/")
 
 full_html = f"""<!DOCTYPE html>
 <html lang="no" class="scroll-smooth">
@@ -96,9 +98,9 @@ full_html = f"""<!DOCTYPE html>
         <div class="border-l border-slate-700 pl-3"><span class="text-slate-400 block text-[10px]">Total Eksponering</span><span class="font-bold text-sm text-purple-300">107,2 MNOK</span></div>
         <div class="border-l border-slate-700 pl-3"><span class="text-slate-400 block text-[10px]">CPI / SPI</span><span class="font-bold text-sm text-red-400">0,33 / 1,16</span></div>
         <div class="border-l border-slate-700 pl-3">
-          <a href="http://localhost:8501" target="_blank" rel="noopener noreferrer" class="bg-gradient-to-r from-emerald-600 to-teal-600 hover:from-emerald-500 hover:to-teal-500 text-white font-bold text-xs px-3 py-1.5 rounded-lg shadow border border-emerald-400/40 flex items-center gap-1.5 transition hover:scale-105">
-            <span>⚡ Streamlit App</span>
-            <span class="text-[10px] bg-emerald-800/80 px-1 py-0.5 rounded font-mono">:8501 ↗</span>
+          <a href="https://elkem-greenpilot.streamlit.app/" target="_blank" rel="noopener noreferrer" class="bg-gradient-to-r from-emerald-600 to-teal-600 hover:from-emerald-500 hover:to-teal-500 text-white font-bold text-xs px-3 py-1.5 rounded-lg shadow border border-emerald-400/40 flex items-center gap-1.5 transition hover:scale-105">
+            <span>⚡ Streamlit Sky-App</span>
+            <span class="text-[10px] bg-emerald-800/80 px-1 py-0.5 rounded font-mono">LIVE ↗</span>
           </a>
         </div>
       </div>
@@ -126,8 +128,8 @@ full_html = f"""<!DOCTYPE html>
       <a href="#mod-12" class="nav-pill px-3 py-1.5 rounded-lg bg-slate-100 text-slate-700 whitespace-nowrap">12 Simulator</a>
       <a href="#mod-13" class="nav-pill px-3 py-1.5 rounded-lg bg-slate-100 text-slate-700 whitespace-nowrap">13 AI Copilot</a>
       <a href="#original-archive-section" class="nav-pill px-3 py-1.5 rounded-lg bg-blue-100 text-blue-900 font-bold whitespace-nowrap border border-blue-200">📁 Opprinnelig Arkiv (Bunn)</a>
-      <a href="http://localhost:8501" target="_blank" rel="noopener noreferrer" class="nav-pill px-3 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white font-bold whitespace-nowrap shadow-sm flex items-center gap-1.5 ml-2">
-        <span>⚡ Åpne Streamlit App</span>
+      <a href="https://elkem-greenpilot.streamlit.app/" target="_blank" rel="noopener noreferrer" class="nav-pill px-3 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white font-bold whitespace-nowrap shadow-sm flex items-center gap-1.5 ml-2">
+        <span>⚡ Åpne Streamlit App (Live)</span>
         <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"></path></svg>
       </a>
     </div>
@@ -151,8 +153,8 @@ full_html = f"""<!DOCTYPE html>
           </p>
         </div>
         <div class="flex flex-wrap items-center gap-2.5">
-          <a href="http://localhost:8501" target="_blank" rel="noopener noreferrer" class="bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-xs px-4 py-2.5 rounded-xl transition shadow flex items-center gap-1.5 border border-emerald-400/30">
-            <span>⚡ Start / Åpne Streamlit App Cockpit</span>
+          <a href="https://elkem-greenpilot.streamlit.app/" target="_blank" rel="noopener noreferrer" class="bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-xs px-4 py-2.5 rounded-xl transition shadow flex items-center gap-1.5 border border-emerald-400/30">
+            <span>⚡ Åpne Streamlit App (Live Sky-Cockpit)</span>
             <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"></path></svg>
           </a>
           <a href="#original-archive-section" class="bg-white/10 hover:bg-white/20 text-white border border-white/20 text-xs px-3.5 py-2.5 rounded-xl font-medium transition">
@@ -197,11 +199,11 @@ full_html = f"""<!DOCTYPE html>
       <!-- Streamlit Launcher Callout Card -->
       <div class="p-3.5 bg-gradient-to-r from-slate-900 via-slate-800 to-blue-950 text-slate-100 rounded-xl text-xs flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 border border-slate-700 mb-6 shadow-sm">
         <div class="flex items-center gap-3">
-          <span class="bg-emerald-600 text-white text-[10px] font-black px-2 py-0.5 rounded tracking-wide uppercase">Streamlit App</span>
-          <span class="text-slate-300">Dedikert Python Styringscockpit: <code class="bg-slate-950 text-amber-300 px-2 py-0.5 rounded font-mono text-[11px] border border-slate-700">streamlit run scripts/app.py</code></span>
+          <span class="bg-emerald-600 text-white text-[10px] font-black px-2 py-0.5 rounded tracking-wide uppercase">Streamlit Cloud</span>
+          <span class="text-slate-300">Live på Streamlit Community Cloud: <code class="bg-slate-950 text-emerald-400 px-2 py-0.5 rounded font-mono text-[11px] border border-slate-700">elkem-greenpilot.streamlit.app</code></span>
         </div>
-        <a href="http://localhost:8501" target="_blank" rel="noopener noreferrer" class="bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-bold px-3.5 py-1.5 rounded-lg text-xs transition flex items-center gap-1.5 shadow">
-          <span>Åpne Streamlit Cockpit (Port 8501)</span>
+        <a href="https://elkem-greenpilot.streamlit.app/" target="_blank" rel="noopener noreferrer" class="bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-bold px-3.5 py-1.5 rounded-lg text-xs transition flex items-center gap-1.5 shadow">
+          <span>Åpne Streamlit Cloud Cockpit</span>
           <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"></path></svg>
         </a>
       </div>
