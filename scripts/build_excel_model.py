@@ -92,6 +92,7 @@ wb.remove(wb.active)
 
 # Formateringsdefinisjoner (FAST Standard / Top-Left Focus)
 FONT_TITLE = Font(name="Calibri", size=13, bold=True, color="1F4E79")
+FONT_SECTION = Font(name="Calibri", size=11, bold=True, color="1F4E79")
 FONT_SUBTITLE = Font(name="Calibri", size=9.5, italic=True, color="595959")
 FONT_TH = Font(name="Calibri", size=9.5, bold=True, color="FFFFFF")
 FONT_REGULAR = Font(name="Calibri", size=9.5, bold=False, color="000000")
@@ -143,6 +144,130 @@ def auto_fit_columns(ws, max_cap=38, min_width=11):
             if len(val) > max_len:
                 max_len = len(val)
         ws.column_dimensions[col_letter].width = min(max(max_len + 3, min_width), max_cap)
+
+# ==============================================================================
+# 00_Project_Brief (PROSJEKTCHARTER, STRATEGISKE MÅL & STAGE-GATE MILEPÆLER)
+# ==============================================================================
+print(" - Bygger 00_Project_Brief (Prosjektcharter, formål og milepæler)")
+ws_brief = wb.create_sheet(title="00_Project_Brief")
+ws_brief.views.sheetView[0].showGridLines = True
+ws_brief.views.sheetView[0].topLeftCell = "A1"
+
+ws_brief["A1"] = "ELKEM GREENPILOT 2026 — PROSJEKTBRIEF, FORMÅL & STAGE-GATE MILEPÆLER"
+ws_brief["A1"].font = FONT_TITLE
+ws_brief["A2"] = "Elkem ASA Technology | Elkem Fiskå Industripark, Kristiansand | Baseline: 2026-01-01 til 2026-12-31"
+ws_brief["A2"].font = FONT_SUBTITLE
+
+# Seksjon 1: Formål & Nøkkelrammer
+ws_brief["A4"] = "1. PROSJEKTFORMÅL & ORGANISERING (ELKEM FISKÅ)"
+ws_brief["A4"].font = FONT_SECTION
+
+headers_b1 = ["Parameter", "Verdi / Beskrivelse", "Merknad / Standard"]
+ws_brief.row_dimensions[5].height = 24
+for col_idx, h in enumerate(headers_b1, start=1):
+    c = ws_brief.cell(row=5, column=col_idx, value=h)
+    c.font = FONT_TH
+    c.fill = FILL_HEADER
+    c.alignment = ALIGN_CENTER
+    c.border = HEADER_BORDER
+
+b1_rows = [
+    ("Prosjektnavn & ID", "Elkem GreenPilot 2026 (GP2026)", "Pilotprosjekt for klimateknologi"),
+    ("Prosjekteier", "Elkem ASA Technology", "Fiskåveien 100, 4621 Kristiansand S"),
+    ("Formål & Visjon", "Utvikle, montere og teste neste generasjons metallurgisk pilotreaktor for silisiumsmelting med 100% fornybart biokarbon og null fossile utslipp.", "Banebrytende grønn prosessteknologi"),
+    ("Driftsenheter ved Fiskå", "CC-4100 (Drift/Lab) | CC-4200 (Mekanisk Verksted) | CC-4300 (Prosjektledelse & PMO)", "Intern ressursallokering"),
+    ("Vedtatt Totalbudsjett (BAC)", 20000000.0, "Styrevedtatt baseline-ramme (Styret)"),
+    ("Offentlig Tilskudd (Enova)", 3000000.0, "Pilotordning for klimateknologi (Transje 1 innbetalt)"),
+    ("Timeprisbegrensning (Enova)", "Maks 530 NOK / time", "RF-1053B / ISA 805 revisorattestasjon"),
+    ("Nåværende Prosjektfase", "Stage-Gate 3 (Kritisk Kontrollgate)", "Per 31.10.2026 (96% EV / 107,2M eksponering)"),
+]
+
+for idx, (p_name, p_val, p_note) in enumerate(b1_rows, start=6):
+    ws_brief.row_dimensions[idx].height = 20
+    fill = FILL_ZEBRA if idx % 2 == 0 else FILL_WHITE
+    c1 = ws_brief.cell(row=idx, column=1, value=p_name)
+    c2 = ws_brief.cell(row=idx, column=2, value=p_val)
+    c3 = ws_brief.cell(row=idx, column=3, value=p_note)
+    c1.font = FONT_BOLD
+    c1.fill = fill
+    c1.border = CELL_BORDER
+    c2.fill = fill
+    c2.border = CELL_BORDER
+    if isinstance(p_val, float):
+        c2.number_format = FMT_CURR
+        c2.alignment = ALIGN_RIGHT
+        c2.font = FONT_BOLD
+    else:
+        c2.font = FONT_REGULAR
+        c2.alignment = ALIGN_LEFT
+    c3.font = FONT_REGULAR
+    c3.fill = fill
+    c3.border = CELL_BORDER
+
+# Seksjon 2: Strategiske Hovedmålsettinger
+r_obj_start = 16
+ws_brief.cell(row=r_obj_start, column=1, value="2. STRATEGISKE HOVEDMÅLSETTINGER (OBJECTIVES)").font = FONT_SECTION
+headers_obj = ["Pille / Område", "Strategisk Mål", "Kriterier & Målsetting"]
+ws_brief.row_dimensions[r_obj_start + 1].height = 24
+for col_idx, h in enumerate(headers_obj, start=1):
+    c = ws_brief.cell(row=r_obj_start + 1, column=col_idx, value=h)
+    c.font = FONT_TH
+    c.fill = FILL_HEADER
+    c.alignment = ALIGN_CENTER
+    c.border = HEADER_BORDER
+
+objs = [
+    ("🔬 Teknologisk Validering", "Pilot Scale Smelting", "Etablere og operere en 1,5 MW termisk testreaktor (WBS-300 / 500) ved Fiskå for å kvalifisere stabil kontinuerlig drift og råmaterialmating før oppskalering."),
+    ("🌱 Dekarbonisering & Bærekraft", "100 % Biokarbonsubstitusjon", "Erstatte 100 % av fossilt kull med pelletert biokarbon, påvise 30–50 % direkte CO2-kutt og maksimere gjenvinning av avgassvarme."),
+    ("💼 Kapital- & Revisjonsdisiplin", "IFRS IAS 38 & Enova ISA 805", "Oppfylle IAS 38.57 kriteriene for aktivering av Anlegg under Utførelse (AuC: 43,4M) og sikre revisjonssikre timelister (maks 530 kr/t).")
+]
+for idx, (p1, p2, p3) in enumerate(objs, start=r_obj_start + 2):
+    ws_brief.row_dimensions[idx].height = 22
+    fill = FILL_ZEBRA if idx % 2 == 0 else FILL_WHITE
+    for col_i, val in enumerate([p1, p2, p3], start=1):
+        c = ws_brief.cell(row=idx, column=col_i, value=val)
+        c.fill = fill
+        c.border = CELL_BORDER
+        c.font = FONT_BOLD if col_i in (1, 2) else FONT_REGULAR
+
+# Seksjon 3: Stage-Gate Styringsmodell & Prosjektmilepæler
+r_sg_start = 23
+ws_brief.cell(row=r_sg_start, column=1, value="3. STAGE-GATE STYRINGSMODELL & PROSJEKTMILEPÆLER (2025–2027)").font = FONT_SECTION
+headers_sg = ["Gate / Milepæl", "Tidspunkt", "WBS / Enhet", "Styringsinnhold & Beskrivelse", "Status"]
+ws_brief.row_dimensions[r_sg_start + 1].height = 24
+for col_idx, h in enumerate(headers_sg, start=1):
+    c = ws_brief.cell(row=r_sg_start + 1, column=col_idx, value=h)
+    c.font = FONT_TH
+    c.fill = FILL_HEADER
+    c.alignment = ALIGN_CENTER
+    c.border = HEADER_BORDER
+
+sg_rows = [
+    ("Stage-Gate 1", "Q4 2025", "WBS-100 PMO", "Konseptgodkjenning & Mandat: Baseline BAC 20,0M; Enova 3,0M.", "🟢 Fullført"),
+    ("Milepæl M1", "Januar 2026", "WBS-100 / 200", "Oppstart Basic Engineering og laboratorieanalyser ved Fiskå.", "🟢 Fullført"),
+    ("Stage-Gate 2", "Mars 2026", "WBS-300 Reaktor", "Detaljdesign & Hovedanskaffelser: PO-eksplosjon til 29,8M (149% BAC).", "🟡 Fullført / Avvik"),
+    ("Milepæl M2", "Juni 2026", "WBS-400 Infra", "Mekanisk Installasjon: Forsert montasje (SPI 1,16) i verkstedene på Fiskå.", "🟢 Fullført"),
+    ("Stage-Gate 3", "31.10.2026", "Hele prosjektet", "Kritisk Kontrollgate: 96% EV, 107,2M eksponering. Vurderer 30d Hold for PO-kutt.", "🔴 Aktiv (Rød Alarm)"),
+    ("Milepæl M3", "Des 26 / Jan 27", "WBS-500 Elektro", "Idriftsettelse & Hot Commissioning med biokarbon og råmaterialer.", "⏳ Planlagt (Betinget)"),
+    ("Stage-Gate 4", "Q1 2027", "WBS-600 Rapport", "Sluttoppgjør Enova, ISA 805 revisorattestasjon og linjeoverlevering.", "⏳ Planlagt"),
+]
+for idx, (g1, g2, g3, g4, g5) in enumerate(sg_rows, start=r_sg_start + 2):
+    ws_brief.row_dimensions[idx].height = 20
+    fill = FILL_ZEBRA if idx % 2 == 0 else FILL_WHITE
+    for col_i, val in enumerate([g1, g2, g3, g4, g5], start=1):
+        c = ws_brief.cell(row=idx, column=col_i, value=val)
+        c.fill = fill
+        c.border = CELL_BORDER
+        c.font = FONT_BOLD if col_i in (1, 5) else FONT_REGULAR
+        if col_i in (1, 2, 3, 5):
+            c.alignment = ALIGN_CENTER
+
+auto_fit_columns(ws_brief)
+ws_brief.column_dimensions["A"].width = 25
+ws_brief.column_dimensions["B"].width = 32
+ws_brief.column_dimensions["C"].width = 45
+ws_brief.column_dimensions["D"].width = 50
+ws_brief.column_dimensions["E"].width = 20
 
 # ==============================================================================
 # 00_Executive_Summary (TOPP-VENSTRE ORIENTERT MED SIDE-BY-SIDE VISUAL)

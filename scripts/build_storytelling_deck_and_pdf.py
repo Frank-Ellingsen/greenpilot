@@ -741,6 +741,88 @@ for title, desc in narrative_points:
     p_body.font.color.rgb = COLOR_TEXT_MAIN
 
 # ------------------------------------------------------------------------------
+# SLIDE 2B: PROSJEKTBRIEF: FORMÅL, STRATEGISKE MÅL & STAGE-GATE MILEPÆLER
+# ------------------------------------------------------------------------------
+s2b = prs.slides.add_slide(prs.slide_layouts[6])
+add_header(s2b, "Prosjektbrief: Formål, Strategiske Mål & Stage-Gate Milepæler (2025–2027)", "PROSJEKTCHARTER & STAGE-GATE RAMMEVERK")
+
+# Left Column: Bakgrunn & 3 Strategiske Mål
+tb_brief_l = s2b.shapes.add_textbox(Inches(0.8), Inches(1.6), Inches(5.7), Inches(5.3))
+tf_bl = tb_brief_l.text_frame
+tf_bl.word_wrap = True
+
+p = tf_bl.paragraphs[0]
+p.text = "Elkem GreenPilot 2026 (GP2026) — Formål & Rammer"
+p.font.bold = True
+p.font.size = Pt(13)
+p.font.color.rgb = COLOR_NAVY
+
+p = tf_bl.add_paragraph()
+p.text = "Banebrytende industrielt pilotprosjekt ledet av Elkem ASA Technology ved Elkem Fiskå Industripark i Kristiansand (Fiskåveien 100). Prosjektets formål er å utvikle, montere og teste en neste generasjons metallurgisk pilotreaktor for silisiumsmelting med 100 % fornybart biokarbon og null direkte fossile utslipp."
+p.font.size = Pt(9.5)
+p.font.color.rgb = COLOR_TEXT_MAIN
+p.space_before = Pt(4)
+
+p = tf_bl.add_paragraph()
+p.text = "• Eier & Lokasjon: Elkem ASA Technology | CC-4100 (Drift/Lab), CC-4200 (Mekanisk), CC-4300 (PMO)\n• Finansiering: BAC 20,0 MNOK | Enova-tilskudd 3,0 MNOK (Pilotordning)\n• Tilskuddskrav: Maks 530 kr/t (RF-1053B / ISA 805 revisorattestasjon)"
+p.font.size = Pt(9)
+p.font.color.rgb = COLOR_TEXT_MUTED
+p.space_before = Pt(4)
+
+p = tf_bl.add_paragraph()
+p.text = "🎯 Strategiske Hovedmålsettinger"
+p.font.bold = True
+p.font.size = Pt(11.5)
+p.font.color.rgb = COLOR_NAVY
+p.space_before = Pt(8)
+
+objectives = [
+    ("1. Teknologisk Validering (Pilot Scale):", " Etablere og operere en 1,5 MW termisk pilotreaktor (WBS-300 / 500) ved Fiskå for å kvalifisere stabil drift før fullskala utrulling."),
+    ("2. Dekarbonisering & Bærekraft:", " Erstatte 100 % av fossilt kull med pelletert biokarbon, påvise 30–50 % direkte CO2-kutt og maksimere gjenvinning av avgassvarme."),
+    ("3. Kapital- & Revisjonsdisiplin:", " Oppfylle IAS 38.57 kriteriene for aktivering av Anlegg under Utførelse (AuC: 43,4M) og sikre revisjonssikre timelister (ISA 805).")
+]
+for obj_title, obj_desc in objectives:
+    p = tf_bl.add_paragraph()
+    p.text = obj_title + obj_desc
+    p.font.size = Pt(9)
+    p.font.color.rgb = COLOR_TEXT_MAIN
+    p.space_before = Pt(3)
+
+# Right Column: Stage-Gate Veikart
+tb_brief_r = s2b.shapes.add_textbox(Inches(6.8), Inches(1.6), Inches(5.7), Inches(5.3))
+tf_br = tb_brief_r.text_frame
+tf_br.word_wrap = True
+
+p = tf_br.paragraphs[0]
+p.text = "🚩 Stage-Gate Veikart & Milepæler (2025–2027)"
+p.font.bold = True
+p.font.size = Pt(13)
+p.font.color.rgb = COLOR_NAVY
+
+gates_deck = [
+    ("Stage-Gate 1 (Q4 2025)", "Konsept & Prosjektmandat: Baseline BAC 20,0M vedtatt; Enova 3,0M.", "🟢 Fullført", COLOR_NAVY),
+    ("Milepæl M1 (Jan 2026)", "Oppstart Basic Engineering & lab-forsøk ved Fiskå (WBS-100/200).", "🟢 Fullført", COLOR_NAVY),
+    ("Stage-Gate 2 (Mar 2026)", "Hovedanskaffelser reaktorkjerne: PO eksploderte til 29,8M (149% BAC).", "🟡 Fullført / Avvik", RGBColor(0xB2, 0x59, 0x00)),
+    ("Milepæl M2 (Jun 2026)", "Mekanisk montasje: Forsert fremdrift (SPI 1,16) i Fiskå verksteder.", "🟢 Fullført (Fast-track)", COLOR_NAVY),
+    ("Stage-Gate 3 (31.10.2026)", "Kritisk Kontrollgate: 96% EV, 107,2M eksponering. Vurderer 30d Hold.", "🔴 Aktiv (Rød Alarm)", COLOR_ALERT),
+    ("Milepæl M3 (Des 26 / Jan 27)", "Idriftsettelse & Hot Commissioning med biokarbon og råmaterialer.", "⏳ Planlagt (Betinget)", COLOR_TEXT_MUTED),
+    ("Stage-Gate 4 / M4 (Q1 2027)", "Sluttoppgjør Enova, ISA 805 attestasjon og linjeoverlevering.", "⏳ Planlagt", COLOR_TEXT_MUTED),
+]
+
+for g_name, g_desc, g_stat, g_col in gates_deck:
+    p = tf_br.add_paragraph()
+    p.text = f"{g_name} — {g_stat}"
+    p.font.bold = True
+    p.font.size = Pt(9.5)
+    p.font.color.rgb = g_col
+    p.space_before = Pt(4)
+    
+    p_sub = tf_br.add_paragraph()
+    p_sub.text = g_desc
+    p_sub.font.size = Pt(8.5)
+    p_sub.font.color.rgb = COLOR_TEXT_MAIN
+
+# ------------------------------------------------------------------------------
 # SLIDE 3: EVM S-CURVE & POINT OF DIVERGENCE
 # ------------------------------------------------------------------------------
 s3 = prs.slides.add_slide(prs.slide_layouts[6])
@@ -1319,6 +1401,61 @@ t_exec.setStyle(TableStyle([
 ]))
 story.append(t_exec)
 story.append(Spacer(1, 12))
+
+# 0. Prosjektbrief & Formål
+story.append(Paragraph("0. Prosjektbrief: Formål, Strategiske Mål & Stage-Gate Rammeverk", style_h2))
+brief_intro_text = """
+<b>Elkem GreenPilot 2026 (GP2026)</b> er et strategisk industrielt pilotprosjekt initiert av <b>Elkem ASA Technology</b> 
+ved <b>Elkem Fiskå Industripark</b> i Kristiansand (Fiskåveien 100). Prosjektets formål er å utvikle, montere og teste en 
+neste generasjons metallurgisk pilotreaktor for silisiumsmelting basert på 100 % fornybart biokarbon, forbedret energieffektivitet 
+og null direkte fossile utslipp, før teknologien rulles ut i full industriell skala globalt.<br/><br/>
+<b>Nøkkelrammer:</b> Baseline-budsjett (BAC) 20,00 MNOK | Enova-tilskudd 3,00 MNOK (Pilotordning for klimateknologi) | 
+Timesatser iht. RF-1053B / ISA 805 makset til 530 kr/t | Involverte driftsenheter ved Fiskå: CC-4100 (Drift/Lab), CC-4200 (Mekanisk Verksted), CC-4300 (PMO).
+"""
+story.append(Paragraph(brief_intro_text, style_body))
+story.append(Spacer(1, 8))
+
+# 3 Strategiske Hovedmål
+obj_table_data = [
+    [Paragraph("<b>Pille / Område</b>", style_body), Paragraph("<b>Strategisk Hovedmål</b>", style_body), Paragraph("<b>Kriterier & Målsetting</b>", style_body)],
+    ["🔬 Teknologisk Validering", "Pilot Scale Smelting", "Etablere og operere en 1,5 MW termisk testreaktor (WBS-300 / 500) ved Fiskå for å kvalifisere stabil kontinuerlig drift og råmaterialmating før oppskalering."],
+    ["🌱 Dekarbonisering & Bærekraft", "100 % Biokarbonsubstitusjon", "Erstatte 100 % av fossilt kull med pelletert biokarbon, påvise 30–50 % direkte CO2-kutt og maksimere gjenvinning av avgassvarme."],
+    ["💼 Kapital- & Revisjonsdisiplin", "IFRS IAS 38 & Enova ISA 805", "Oppfylle IAS 38.57 kriteriene for aktivering av Anlegg under Utførelse (AuC: 43,4M) og sikre revisjonssikre timelister (maks 530 kr/t)."]
+]
+t_obj = Table(obj_table_data, colWidths=[120, 110, 285])
+t_obj.setStyle(TableStyle([
+    ('BACKGROUND', (0,0), (-1,0), colors.HexColor("#2F5496")),
+    ('TEXTCOLOR', (0,0), (-1,0), colors.white),
+    ('GRID', (0,0), (-1,-1), 0.5, colors.HexColor("#D9D9D9")),
+    ('ROWBACKGROUNDS', (0,1), (-1,-1), [colors.white, colors.HexColor("#F9FAFB")]),
+    ('PADDING', (0,0), (-1,-1), 4),
+    ('VALIGN', (0,0), (-1,-1), 'TOP'),
+]))
+story.append(t_obj)
+story.append(Spacer(1, 8))
+
+# Stage-Gate Veikart Tabell
+sg_table_data = [
+    [Paragraph("<b>Gate / Milepæl</b>", style_body), Paragraph("<b>Tidspunkt</b>", style_body), Paragraph("<b>WBS / Enhet</b>", style_body), Paragraph("<b>Styringsinnhold</b>", style_body), Paragraph("<b>Status</b>", style_body)],
+    ["Stage-Gate 1", "Q4 2025", "WBS-100 PMO", "Konseptgodkjenning & Mandat: Baseline BAC 20,0M; Enova 3,0M.", "🟢 Fullført"],
+    ["Milepæl M1", "Januar 2026", "WBS-100 / 200", "Oppstart Basic Engineering og laboratorieanalyser ved Fiskå.", "🟢 Fullført"],
+    ["Stage-Gate 2", "Mars 2026", "WBS-300 Reaktor", "Detaljdesign & Hovedanskaffelser: PO-eksplosjon til 29,8M (149% BAC).", "🟡 Fullført / Avvik"],
+    ["Milepæl M2", "Juni 2026", "WBS-400 Infra", "Mekanisk Installasjon: Forsert montasje (SPI 1,16) i verkstedene på Fiskå.", "🟢 Fullført"],
+    ["Stage-Gate 3", "31.10.2026", "Hele prosjektet", "Kritisk Kontrollgate: 96% EV, 107,2M eksponering. Vurderer 30d Hold for PO-kutt.", "🔴 Aktiv (Rød Alarm)"],
+    ["Milepæl M3", "Des 26 / Jan 27", "WBS-500 Elektro", "Idriftsettelse & Hot Commissioning med biokarbon og råmaterialer.", "⏳ Planlagt (Betinget)"],
+    ["Stage-Gate 4", "Q1 2027", "WBS-600 Rapport", "Sluttoppgjør Enova, ISA 805 revisorattestasjon og linjeoverlevering.", "⏳ Planlagt"]
+]
+t_sg = Table(sg_table_data, colWidths=[80, 65, 80, 220, 70])
+t_sg.setStyle(TableStyle([
+    ('BACKGROUND', (0,0), (-1,0), colors.HexColor("#2F5496")),
+    ('TEXTCOLOR', (0,0), (-1,0), colors.white),
+    ('GRID', (0,0), (-1,-1), 0.5, colors.HexColor("#D9D9D9")),
+    ('ROWBACKGROUNDS', (0,1), (-1,-1), [colors.white, colors.HexColor("#F9FAFB")]),
+    ('PADDING', (0,0), (-1,-1), 4),
+    ('VALIGN', (0,0), (-1,-1), 'MIDDLE'),
+]))
+story.append(t_sg)
+story.append(Spacer(1, 14))
 
 # 1. Hovedtall
 story.append(Paragraph("1. Finansiell og Operasjonell Hovedstatus (EVM Status per 31.10.2026)", style_h2))
