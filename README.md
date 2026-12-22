@@ -1,5 +1,14 @@
 # Elkem GreenPilot 2026 — End-to-End EVM Project Control & Dual-Engine AI Architecture
 
+[![Live demo](https://img.shields.io/badge/Live_demo-Open_app-0284c7?style=for-the-badge)](https://frank-ellingsen.github.io/greenpilot/)
+[![Portfolio](https://img.shields.io/badge/Portfolio-data__frank-0f1f2e?style=for-the-badge)](https://frank-ellingsen.github.io/datafrank.github.io/)
+
+[![Elkem GreenPilot 2026: click to open the live demo](docs/portfolio-preview.png)](https://frank-ellingsen.github.io/greenpilot/)
+
+**At a glance:** SPI 1.156 says the project is ahead of schedule. CPI 0.331 says cost is out of control. 49.2 MNOK in open purchase orders never shows up in the ledger, and that gap is the story.
+
+<sub>Part of the [data_frank portfolio](https://frank-ellingsen.github.io/datafrank.github.io/) by Frank Ellingsen, Financial & Project Controller.</sub>
+
 A production-grade, audit-ready financial engineering and project controlling showcase developed for complex industrial research and development (R&D) initiatives. Grounded in synthetic enterprise data from **Elkem Technology (Fiskå, Kristiansand)** and co-funded by **Enova SF**, this repository demonstrates the end-to-end transformation of fragmented enterprise resource planning (ERP), scheduling (Primavera P6), and human resources (HR) data into an integrated **Single Source of Truth (SSOT)**.
 
 The framework implements a **Dual-Engine Architecture** for corporate financial governance: combining deterministic, formula-driven calculation engines (FAST-standard financial models, star schema data warehouses, and Power BI semantic models) with an agentic AI Copilot backed by a vectorized in-memory regulatory knowledge base (RAG) covering IFRS, ISA standards, and government grant regulations.
