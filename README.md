@@ -9,6 +9,8 @@
 
 <sub>Part of the [data_frank portfolio](https://frank-ellingsen.github.io/datafrank.github.io/) by Frank Ellingsen, Financial & Project Controller.</sub>
 
+> **Independent portfolio build.** Not commissioned by, affiliated with or endorsed by Elkem ASA. All figures are synthetic demonstration data.
+
 A production-grade, audit-ready financial engineering and project controlling showcase developed for complex industrial research and development (R&D) initiatives. Grounded in synthetic enterprise data from **Elkem Technology (Fiskå, Kristiansand)** and co-funded by **Enova SF**, this repository demonstrates the end-to-end transformation of fragmented enterprise resource planning (ERP), scheduling (Primavera P6), and human resources (HR) data into an integrated **Single Source of Truth (SSOT)**.
 
 The framework implements a **Dual-Engine Architecture** for corporate financial governance: combining deterministic, formula-driven calculation engines (FAST-standard financial models, star schema data warehouses, and Power BI semantic models) with an agentic AI Copilot backed by a vectorized in-memory regulatory knowledge base (RAG) covering IFRS, ISA standards, and government grant regulations.
